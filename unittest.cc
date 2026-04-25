@@ -19,10 +19,10 @@ void test_general_case(const std::vector<int> &A, int expected)
     assert(find_missing_general(A) == expected);
 }
 
-// void test_combined_case(const std::vector<int> &A, int expected)
-// {
-//     assert(find_missing_element(A) == expected);
-// }
+void test_combined_case(const std::vector<int> &A, int expected)
+{
+    assert(find_missing_element(A) == expected);
+}
 
 int main()
 {
@@ -51,11 +51,11 @@ int main()
     std::cout << "General Cases Passed." << std::endl;
 
     // // Final combined algorithm
-    // test_combined_case({1, 2, 4, 5, 6, 7, 8}, 3);
-    // test_combined_case({-2, -1, 0, 1, 3, 4, 5, 6, 7, 8, 9}, 2);
-    // test_combined_case({-1, -1, 0, 1, 3, 3, 4, 5, 5, 6, 7}, 2);
-    // test_combined_case({0, 0, 1, 1, 2, 4, 4}, 3);
+    test_combined_case({1, 2, 4, 5, 6, 7, 8}, 3);
+    test_combined_case({-2, -1, 0, 1, 3, 4, 5, 6, 7, 8, 9}, 2);
+    test_combined_case({-1, -1, 0, 1, 3, 3, 4, 5, 5, 6, 7}, 2);
+    test_combined_case({0, 0, 1, 1, 2, 4, 4}, 3);
 
-    // std::cout << "All tests passed." << std::endl;
+    std::cout << "All tests passed." << std::endl;
     return 0;
 }

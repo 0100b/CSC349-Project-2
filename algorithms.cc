@@ -21,7 +21,7 @@ bool all_distinct(const std::vector<int> &A, int left, int right)
     {
         if (nxt < right)
         {
-            nxt = left + 1;
+            nxt = i + 1;
         }
         if (A[i] == A[nxt])
         {
@@ -113,30 +113,38 @@ int binary_missing_distinct(const std::vector<int> &A, int left, int right) // t
 // -----------------------------------------------------------------------------
 int general_missing_recursive(const std::vector<int> &A, int left, int right)
 {
-    // TODO: handle an empty or invalid subproblem
     assert(!A.empty());
-    // TODO: handle a very small subproblem directly
-    int mid = (left + right) / 2;
-    int expected = A[left] + (mid - left);
-    if (A.size() == 2)
+    if (left >= right)
     {
-        if (A[left] + 1 != expected)
-        {
-            return expected;
-        }
+        return -1;
     }
-    // TODO: switch to the binary-search-based method if this portion is distinct
+    if (right == left + 1)
+    {
+        if (A[right] > A[left] + 1)
+        {
+            return A[left] + 1;
+        };
+        return -1;
+    }
     if (all_distinct(A, left, right))
     {
         return binary_missing_distinct(A, left, right);
     }
-    // TODO: split the current portion around the middle
+    int mid = (left + right) / 2;
+    int left_half = general_missing_recursive(A, left, mid);
 
-    // TODO: recursively search the left half
+    if (left_half != -1)
+    {
+        return left_half;
+    }
 
-    // TODO: check whether the missing value lies between the two halves
+    if (A[mid + 1] > A[mid] + 1)
+    {
+        return A[mid] + 1;
+    }
 
-    // TODO: recursively search the right half if necessary
+    int right_half = general_missing_recursive(A, mid + 1, right);
+    return right_half;
 }
 
 // // -----------------------------------------------------------------------------
@@ -177,11 +185,20 @@ int find_missing_general(const std::vector<int> &A)
 // // 2. If it is, use the binary-search-based algorithm.
 // // 3. Otherwise, use the general divide-and-conquer algorithm.
 // // -----------------------------------------------------------------------------
-// int find_missing_element(const std::vector<int> &A)
-// {
-//     // TODO: decide whether the full sequence is distinct
+int find_missing_element(const std::vector<int> &A)
+{
+    // TODO: decide whether the full sequence is distinct
+    // TODO: use the distinct-elements algorithm when it is safe
+    assert(!A.empty());
 
-//     // TODO: use the distinct-elements algorithm when it is safe
+    int left = 0;
+    int right = A.size() - 1;
 
-//     // TODO: otherwise use the general divide-and-conquer algorithm
-// }
+    if (all_distinct(A, left, right))
+    {
+        return find_missing_distinct(A);
+    }
+
+    return find_missing_general(A);
+    // TODO: otherwise use the general divide-and-conquer algorithm
+}
